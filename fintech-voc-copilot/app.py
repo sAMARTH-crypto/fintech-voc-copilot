@@ -3,6 +3,7 @@
 Run locally:  streamlit run app.py
 """
 from datetime import date
+from pathlib import Path
 
 import pandas as pd
 import plotly.express as px
@@ -14,7 +15,7 @@ import playbook
 st.set_page_config(page_title="Fintech VoC Copilot", page_icon="💳", layout="wide")
 
 PALETTE = ["#1F3A5F", "#3C7DD9", "#2BA58F", "#E0A030", "#D9534F", "#8C6BC8", "#6B7A8F", "#C2185B"]
-SAMPLE = "data/complaints_themed.csv"
+SAMPLE = Path(__file__).parent / "data" / "complaints_themed.csv"  # works from any folder
 
 st.markdown(
     """
